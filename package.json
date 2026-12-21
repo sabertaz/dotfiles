@@ -37,6 +37,6 @@
   "devDependencies": {
     "commit-and-tag-version": "^13.6.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0"
+    "lint-staged": "^17.7.1"
   }
 }
