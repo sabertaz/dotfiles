@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.13.0](https://github.com/sabertaz/dotfiles/compare/v1.12.0...v1.13.0) (2026-12-31)
+
+### Features
+
+* **claude:** manage global settings without storing the auth token ([#26](https://github.com/sabertaz/dotfiles/issues/26)) ([ee0a272](https://github.com/sabertaz/dotfiles/commit/ee0a272f423012879e27f1c51c9b01afd5b1d5de))
+* **nvim:** add build step and blink.lib dependency for blink.cmp ([ac9e707](https://github.com/sabertaz/dotfiles/commit/ac9e707396d18419f0b0e6558233d7ab998f1447))
+
+### Bug Fixes
+
+* **e2e:** disable git-delta for chezmoi diff ([#22](https://github.com/sabertaz/dotfiles/issues/22)) ([9e7f9e6](https://github.com/sabertaz/dotfiles/commit/9e7f9e6f8fc29f9a46bed378ad20b545a45f5479))
+
 ## [1.12.0](https://github.com/sabertazimi/dotfiles/compare/v1.11.0...v1.12.0) (2026-07-30)
 
 ### Features
