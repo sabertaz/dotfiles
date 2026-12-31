@@ -82,6 +82,7 @@ FILES=(
   "$HOME/.local/state/DankMaterialShell/session.json"
   "$HOME/.cargo/config.toml"
   "$HOME/.claude/plugins/claude-hud/config.json"
+  "$HOME/.claude/settings.json"
   "$HOME/.glzr/glazewm/config.yaml"
   "$HOME/.gitmsg.md"
   "$HOME/.ripgreprc"
