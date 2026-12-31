@@ -15,5 +15,11 @@ return {
         ["<S-Tab>"] = { "select_prev", "fallback" },
       },
     },
+    dependencies = {
+      "saghen/blink.lib",
+    },
+    build = function()
+      require("blink.cmp").build():pwait()
+    end,
   },
 }
