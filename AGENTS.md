@@ -24,6 +24,10 @@ wallpapers/       # Wallpaper management scripts
   placed alongside the target in the same directory
 - `private_*` files are private: e.g., `dot_local/share/private_fcitx5/` -> `~/.local/share/fcitx5/`
 - `*.tmpl` files are chezmoi templates: e.g., `.chezmoi.toml.tmpl`
+- Secrets are never stored in this repository: a target holding one is a
+  `*.tmpl` file that carries the secret over from the existing target file,
+  e.g., `dot_claude/settings.json.tmpl` -> `~/.claude/settings.json`.
+  Re-sync such targets by editing the template, not with `chezmoi add`
 
 ## Commit
 
