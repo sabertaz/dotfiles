@@ -31,4 +31,7 @@ wallpapers/       # Wallpaper management scripts
 
 ## Commit
 
-Conventional commits: `chore:`, `feat:`, `fix:`, `docs:`.
+Use Conventional Commits. Treat dotfiles, chezmoi templates, themes, and wallpaper
+scripts as product code: use `feat:` for new behavior, `fix:` for corrections,
+`docs:` for documentation only, and `chore:` only for dependency, release, or
+repository metadata maintenance.
