@@ -1,0 +1,57 @@
+{{- /*
+  experimental_bearer_token and project trust entries are machine-local state.
+  They are carried over from the existing target file instead,
+  so `chezmoi apply` never removes them.
+  To change this file, edit this template rather than running `chezmoi add` on the target.
+*/ -}}
+{{- $token := "" -}}
+{{- $projects := dict -}}
+{{- $target := joinPath .chezmoi.homeDir ".codex" "config.toml" -}}
+{{- if stat $target -}}
+  {{- $existing := include $target | fromToml -}}
+  {{- $token = dig "model_providers" "deepseek" "experimental_bearer_token" "" $existing -}}
+  {{- with dig "projects" dict $existing -}}
+    {{- $projects = . -}}
+  {{- end -}}
+{{- end -}}
+forced_login_method = "api"
+cli_auth_credentials_store = "file"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+sandbox_mode = "workspace-write"
+show_raw_agent_reasoning = true
+suppress_unstable_features_warning = true
+model_context_window = 1000000
+model_auto_compact_token_limit = 900000
+model_provider = "deepseek"
+model = "deepseek-flash"
+model_reasoning_effort = "max"
+model_catalog_json = "~/.codex/models.json"
+
+[features]
+standalone_web_search = true
+
+[sandbox_workspace_write]
+network_access = true
+
+[shell_environment_policy]
+inherit = "all"
+
+[tui]
+screen_reader_detection_done = true
+
+[profiles.yolo]
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
+
+[model_providers.deepseek]
+name = "deepseek"
+base_url = "https://api.deepseek.com/"
+experimental_bearer_token = {{ $token | toJson }}
+wire_api = "responses"
+requires_openai_auth = false
+supports_standalone_web_search = true
+{{ range $path, $settings := $projects }}
+[projects.{{ $path | toJson }}]
+trust_level = {{ dig "trust_level" "trusted" $settings | toJson }}
+{{ end }}

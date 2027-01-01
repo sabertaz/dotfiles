@@ -83,6 +83,7 @@ FILES=(
   "$HOME/.cargo/config.toml"
   "$HOME/.claude/plugins/claude-hud/config.json"
   "$HOME/.claude/settings.json"
+  "$HOME/.codex/config.toml"
   "$HOME/.glzr/glazewm/config.yaml"
   "$HOME/.gitmsg.md"
   "$HOME/.ripgreprc"
