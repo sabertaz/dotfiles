@@ -162,6 +162,10 @@ alias cc='claude'
 alias ccc='claude -c'
 alias ccr='claude -r'
 alias ccm='claude -p commit'
+alias cx='codex'
+alias cxc='codex resume --last'
+alias cxr='codex resume'
+alias cxm='codex exec commit'
 alias ccu='pnpx skills update -y'
 
 # Git workflow
