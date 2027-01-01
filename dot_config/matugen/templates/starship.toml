@@ -1,15 +1,15 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](color_orange)\
+[](color_os_bg)\
 $os\
 $username\
-[](fg:color_orange bg:color_yellow)\
+[](fg:color_os_bg bg:color_dir_bg)\
 $directory\
-[](fg:color_yellow bg:color_aqua)\
+[](fg:color_dir_bg bg:color_git_bg)\
 $git_branch\
 $git_status\
-[](fg:color_aqua bg:color_blue)\
+[](fg:color_git_bg bg:color_lang_bg)\
 $c\
 $cpp\
 $rust\
@@ -20,35 +20,40 @@ $java\
 $kotlin\
 $haskell\
 $python\
-[](fg:color_blue bg:color_bg3)\
+[](fg:color_lang_bg bg:color_extra_bg)\
 $docker_context\
 $conda\
 $pixi\
-[](fg:color_bg3 bg:color_bg1)\
+[](fg:color_extra_bg bg:color_time_bg)\
 $time\
-[ ](fg:color_bg1)\
+[ ](fg:color_time_bg)\
 $line_break$character"""
 
 add_newline = false
 
-palette = 'gruvbox_dark'
+palette = 'matugen'
 
-[palettes.gruvbox_dark]
-color_fg0 = '5'
-color_fg1 = '7'
-color_bg1 = '0'
-color_bg3 = '14'
-color_blue = '5'
-color_aqua = '14'
-color_green = '2'
-color_orange = '6'
-color_purple = '4'
-color_red = '1'
-color_yellow = '3'
+[palettes.matugen]
+color_os_bg = '{{colors.primary_container.default.hex}}'
+color_os_fg = '{{colors.on_primary_container.default.hex}}'
+color_dir_bg = '{{colors.tertiary.default.hex}}'
+color_dir_fg = '{{colors.on_tertiary.default.hex}}'
+color_git_bg = '{{colors.secondary_container.default.hex}}'
+color_git_fg = '{{colors.on_secondary_container.default.hex}}'
+color_lang_bg = '{{colors.primary.default.hex}}'
+color_lang_fg = '{{colors.on_primary.default.hex}}'
+color_extra_bg = '{{colors.tertiary_container.default.hex}}'
+color_extra_fg = '{{colors.on_tertiary_container.default.hex}}'
+color_time_bg = '{{colors.inverse_surface.default.hex}}'
+color_time_fg = '{{colors.inverse_on_surface.default.hex}}'
+color_success = '{{colors.primary.default.hex}}'
+color_error = '{{colors.error.default.hex}}'
+color_vim_replace = '{{colors.tertiary.default.hex}}'
+color_visual = '{{colors.secondary.default.hex}}'
 
 [os]
 disabled = false
-style = "bg:color_orange fg:color_fg0"
+style = "bg:color_os_bg fg:color_os_fg"
 
 [os.symbols]
 Windows = "󰍲"
@@ -76,12 +81,12 @@ Pop = ""
 
 [username]
 show_always = true
-style_user = "bg:color_orange fg:color_fg0"
-style_root = "bg:color_orange fg:color_fg0"
+style_user = "bg:color_os_bg fg:color_os_fg"
+style_root = "bg:color_os_bg fg:color_os_fg"
 format = '[ $user ]($style)'
 
 [directory]
-style = "fg:color_fg0 bg:color_yellow"
+style = "fg:color_dir_fg bg:color_dir_bg"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -95,90 +100,90 @@ truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:color_aqua"
-format = '[[ $symbol $branch ](fg:color_fg0 bg:color_aqua)]($style)'
+style = "bg:color_git_bg"
+format = '[[ $symbol $branch ](fg:color_git_fg bg:color_git_bg)]($style)'
 
 [git_status]
-style = "bg:color_aqua"
-format = '[[($all_status$ahead_behind )](fg:color_fg0 bg:color_aqua)]($style)'
+style = "bg:color_git_bg"
+format = '[[($all_status$ahead_behind )](fg:color_git_fg bg:color_git_bg)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [c]
 symbol = " "
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [cpp]
 symbol = " "
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [php]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [java]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [kotlin]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [haskell]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [python]
 symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [docker_context]
 symbol = ""
-style = "bg:color_bg3"
-format = '[[ $symbol( $context) ](fg:#83a598 bg:color_bg3)]($style)'
+style = "bg:color_extra_bg"
+format = '[[ $symbol( $context) ](fg:color_extra_fg bg:color_extra_bg)]($style)'
 
 [conda]
-style = "bg:color_bg3"
-format = '[[ $symbol( $environment) ](fg:#83a598 bg:color_bg3)]($style)'
+style = "bg:color_extra_bg"
+format = '[[ $symbol( $environment) ](fg:color_extra_fg bg:color_extra_bg)]($style)'
 
 [pixi]
-style = "bg:color_bg3"
-format = '[[ $symbol( $version)( $environment) ](fg:color_fg0 bg:color_bg3)]($style)'
+style = "bg:color_extra_bg"
+format = '[[ $symbol( $version)( $environment) ](fg:color_extra_fg bg:color_extra_bg)]($style)'
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:color_bg1"
-format = '[[  $time ](fg:color_fg1 bg:color_bg1)]($style)'
+style = "bg:color_time_bg"
+format = '[[  $time ](fg:color_time_fg bg:color_time_bg)]($style)'
 
 [line_break]
 disabled = false
 
 [character]
 disabled = false
-success_symbol = '[](bold fg:color_green)'
-error_symbol = '[](bold fg:color_red)'
-vimcmd_symbol = '[](bold fg:color_green)'
-vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
-vimcmd_replace_symbol = '[](bold fg:color_purple)'
-vimcmd_visual_symbol = '[](bold fg:color_yellow)'
+success_symbol = '[](bold fg:color_success)'
+error_symbol = '[](bold fg:color_error)'
+vimcmd_symbol = '[](bold fg:color_success)'
+vimcmd_replace_one_symbol = '[](bold fg:color_vim_replace)'
+vimcmd_replace_symbol = '[](bold fg:color_vim_replace)'
+vimcmd_visual_symbol = '[](bold fg:color_visual)'

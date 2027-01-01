@@ -182,6 +182,46 @@ alias grd='gh run delete'
 alias grl='gh run list'
 alias grw='gh run watch'
 
+# Matugen
+wsl-matugen-host-wallpaper() {
+  (( $+commands[matugen] )) || return 0
+
+  local win_users='/mnt/c/Users' converted
+  if (( $+commands[wslpath] )); then
+    converted="$(wslpath -u 'C:\Users' 2>/dev/null)"
+    [[ -d "$converted" ]] && win_users="$converted"
+  fi
+
+  local wallpaper="$win_users/$USER/AppData/Roaming/Microsoft/Windows/Themes/TranscodedWallpaper"
+  if [[ ! -f "$wallpaper" ]]; then
+    wallpaper=
+    local candidate
+    for candidate in "$win_users"/*/AppData/Roaming/Microsoft/Windows/Themes/TranscodedWallpaper(N); do
+      [[ -z "$wallpaper" || "$candidate" -nt "$wallpaper" ]] && wallpaper="$candidate"
+    done
+  fi
+  [[ -f "$wallpaper" ]] || return 0
+
+  local state_dir="${XDG_CACHE_HOME:-$HOME/.cache}/matugen"
+  local state_file="$state_dir/host-wallpaper"
+  local starship_config="${XDG_CONFIG_HOME:-$HOME/.config}/starship.toml"
+  local fingerprint
+  fingerprint="$(stat -c '%Y:%s' "$wallpaper" 2>/dev/null)"
+  [[ -n "$fingerprint" ]] || return 0
+  fingerprint="$wallpaper:$fingerprint"
+
+  if [[ "${1:-}" != -f && "${1:-}" != --force && -f "$state_file" && -f "$starship_config" && "$(<"$state_file")" == "$fingerprint" ]]; then
+    return 0
+  fi
+
+  mkdir -p "$state_dir" 2>/dev/null || return 0
+  if matugen image "$wallpaper" --source-color-index 0 --mode dark -q >/dev/null 2>&1; then
+    print -r -- "$fingerprint" >| "$state_file"
+  fi
+}
+
+wsl-matugen-host-wallpaper
+
 [ ! -f "$HOME/.zshrc.local" ] && touch ~/.zshrc.local
 source ~/.zshrc.local
 
