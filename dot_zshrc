@@ -186,6 +186,23 @@ alias grd='gh run delete'
 alias grl='gh run list'
 alias grw='gh run watch'
 
+# Run one trusted command with a fresh GitHub CLI token in its environment.
+gh-run() {
+  if (( $# == 0 )); then
+    printf 'usage: gh-run <command> [args...]\n' >&2
+    return 2
+  fi
+
+  local token
+  token="$(command gh auth token 2>/dev/null)"
+  if [[ -z "$token" ]]; then
+    printf 'gh-run: failed to get a GitHub token; run gh auth status to check login\n' >&2
+    return 1
+  fi
+
+  GITHUB_TOKEN="$token" GH_TOKEN="$token" "$@"
+}
+
 # Matugen
 wsl-matugen-host-wallpaper() {
   (( $+commands[matugen] )) || return 0
@@ -224,9 +241,12 @@ wsl-matugen-host-wallpaper() {
   fi
 }
 
-wsl-matugen-host-wallpaper
-
 [ ! -f "$HOME/.zshrc.local" ] && touch ~/.zshrc.local
 source ~/.zshrc.local
+
+# Generate Matugen theme from the Windows host wallpaper before Starship starts.
+if [[ -n "${WSL_DISTRO_NAME:-}" ]]; then
+  wsl-matugen-host-wallpaper
+fi
 
 eval "$(starship init zsh)"
