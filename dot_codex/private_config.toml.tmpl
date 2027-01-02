@@ -1,19 +1,21 @@
 {{- /*
-  experimental_bearer_token and project trust entries are machine-local state.
-  They are carried over from the existing target file instead,
-  so `chezmoi apply` never removes them.
+  experimental_bearer_token values and project trust entries are machine-local state.
+  They are carried over from the existing target file instead, so `chezmoi apply` never removes them.
   To change this file, edit this template rather than running `chezmoi add` on the target.
 */ -}}
 {{- $token := "" -}}
+{{- $openaiToken := "" -}}
 {{- $projects := dict -}}
 {{- $target := joinPath .chezmoi.homeDir ".codex" "config.toml" -}}
 {{- if stat $target -}}
   {{- $existing := include $target | fromToml -}}
   {{- $token = dig "model_providers" "deepseek" "experimental_bearer_token" "" $existing -}}
+  {{- $openaiToken = dig "model_providers" "codex" "experimental_bearer_token" "" $existing -}}
   {{- with dig "projects" dict $existing -}}
     {{- $projects = . -}}
   {{- end -}}
 {{- end -}}
+
 forced_login_method = "api"
 cli_auth_credentials_store = "file"
 approval_policy = "on-request"
@@ -30,6 +32,9 @@ model_reasoning_effort = "max"
 model_catalog_json = "~/.codex/models.json"
 
 [features]
+api_key_model_discovery = true
+goals = true
+image_generation = true
 standalone_web_search = true
 
 [sandbox_workspace_write]
@@ -53,19 +58,29 @@ trace_exporter = "none"
 metrics_exporter = "none"
 log_user_prompt = false
 
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com/"
+wire_api = "responses"
+requires_openai_auth = false
+experimental_bearer_token = {{ $token | toJson }}
+supports_standalone_web_search = true
+
+[model_providers.codex]
+name = "OpenAI"
+base_url = "https://api.keyruo.com/v1"
+model_catalog_url = "https://api.keyruo.com/v1/models"
+wire_api = "responses"
+requires_openai_auth = false
+experimental_bearer_token = {{ $openaiToken | toJson }}
+http_headers = { "x-openai-actor-authorization" = "local-image-extension" }
+
 [profiles]
 
 [profiles.yolo]
 sandbox_mode = "danger-full-access"
 approval_policy = "never"
 
-[model_providers.deepseek]
-name = "deepseek"
-base_url = "https://api.deepseek.com/"
-experimental_bearer_token = {{ $token | toJson }}
-wire_api = "responses"
-requires_openai_auth = false
-supports_standalone_web_search = true
 {{ range $path, $settings := $projects }}
 [projects.{{ $path | toJson }}]
 trust_level = {{ dig "trust_level" "trusted" $settings | toJson }}
